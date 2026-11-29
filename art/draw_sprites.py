@@ -1,4 +1,4 @@
-"""Draw original 32-pixel paid-tier buildings and the package icon."""
+"""Draw original 32-pixel paid-tier buildings."""
 from pathlib import Path
 
 from PIL import Image, ImageColor, ImageDraw, ImageFilter
@@ -366,17 +366,6 @@ def main():
                           else mineshaft_sprite(site, level, frame))
                 atlas.paste(sprite, (frame * 32, 0))
             atlas.save(ROOT / f"{site}{level}.png")
-
-    icon = Image.new("RGB", (64, 64), INK)
-    draw = ImageDraw.Draw(icon)
-    draw.rounded_rectangle((3, 3, 60, 60), radius=8, fill="#302639", outline="#876550", width=2)
-    draw.polygon([(11, 48), (15, 25), (25, 15), (40, 15), (51, 27), (54, 48)],
-                 fill="#515265", outline="#17131d", width=2)
-    draw.rectangle((23, 26, 42, 48), fill="#191821")
-    draw.rectangle((18, 22, 46, 26), fill="#b47a51", outline="#724734")
-    draw.line([(24, 45), (19, 52), (47, 52), (40, 45)], fill="#96969f", width=2)
-    draw.rectangle((44, 29, 47, 34), fill="#edc86a")
-    icon.resize((256, 256), Image.Resampling.NEAREST).save(ROOT.parent / "thunderstore/icon.png")
 
 
 if __name__ == "__main__":
