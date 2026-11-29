@@ -33,9 +33,15 @@ Resource Camp Upgrades manages separate world camps. Mineshaft Upgrades applies 
 
 This local package targets 0.8.070.
 
+## Screenshots
+
+![Stone Mineshaft, Gold Mineshaft, and Ooze Pool designs at levels 1 through 4](docs/screenshots/mineshaft-upgrades-final-sprite-sheet.png)
+
+[Level 3 sites in-game](docs/screenshots/current/level-3-sites.png) · [Level 4 Stone Mineshaft](docs/screenshots/current/human-stone-mineshaft-level-4.png) · [Level 4 Gold Mineshaft](docs/screenshots/current/human-gold-mineshaft-level-4.png) · [Level 4 Ooze Pool](docs/screenshots/current/undead-ooze-pool-level-4.png)
+
 ## Development
 
-See [Verification](docs/verification.md) for the native hooks and tests. The original sprite atlases and their drawing script are in [art](art). The mod embeds the sprite atlases into its DLL.
+See [Verification](docs/verification.md) for the native hooks and tests, and [Current release](docs/verification/current-release.md) for the verified package and evidence. The original sprite atlases and their drawing script are in [art](art). The mod embeds the sprite atlases into its DLL.
 
 ## Contributing
 
@@ -43,4 +49,4 @@ Follow the [build and contribution guide](CONTRIBUTING.md) to work with the inst
 
 ## License and Credits
 
-The paid-tier sprites and logo frame were drawn for Mineshaft Upgrades. The logo pairs the native Gold Mineshaft sprite and upgrade arrow from Super Fantasy Kingdom with an original ImageGen quarry backdrop.
+The [MIT License](LICENSE) covers the mod code. The paid-tier sprites and logo frame were drawn for Mineshaft Upgrades. The logo pairs the native Gold Mineshaft sprite and upgrade arrow with an original ImageGen quarry backdrop. Native sprites and in-game imagery belong to their respective rights holders.
