@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Move the Human Mineshaft upgrades above the entrance and simplify them to a braced header, compact hoist, and broad canopy. The original foreground rocks, gold, and doorway remain visible.
+
 ## 0.1.2
 
 - Align the tier art with the game's angled top-down view. Low supports, tall machinery, and broad canopies or basin rims make the paid levels easier to recognize.

@@ -9,7 +9,7 @@ Import the ZIP as a local mod with your Thunderstore-compatible mod manager and 
 ## Features
 
 - Buy three sequential upgrades for Human Stone and Gold Mineshafts and the Undead Ooze Pool. Each site starts at level 1.
-- Level 1 uses the original game art. Level 2 adds low supports, level 3 adds an open hoist frame or a side pump, and level 4 adds a sloped canopy or a broad basin rim with twin work lights.
+- Level 1 uses the original game art. Human Mineshafts gain a braced header, a compact hoist, then a sloped canopy with two built-in lights. The Ooze Pool gains low supports, a side pump, then a broad lit rim.
 - Paid levels are stored in the native kingdom checkpoint and load when you Continue. An older save starts at level 1.
 
 | Level | Cost in Boards or Block | Human Mineshaft | Undead Ooze Pool before connection | Connected Undead Sewage |

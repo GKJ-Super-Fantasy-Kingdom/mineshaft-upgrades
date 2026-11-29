@@ -53,3 +53,11 @@ Light upper faces recede toward the back of each site, with darker front faces b
 Binary comparison verified identical method signatures and IL between 0.1.1 and 0.1.2. All nine paid-tier atlas names remain the same and their sprite bytes were revised. The preview composes those atlases over the installed game sprites and uses the native sprite alone for level 1.
 
 Private 0.8.070 runs loaded the exact 0.1.2 DLL and captured all four levels at both Human Mineshafts and the Undead Ooze Pool. The native sprites were present at each level. All three sites acquired their first attachment with the level 2 upgrade.
+
+## 0.1.3 Human Foreground
+
+The six Human attachment atlases place the art at the header or above it. The two frames in each atlas are transparent from row 13 down. Compositing the art against the installed Human sprites verified that every native pixel in that region stays identical across all four levels. The protected region includes the entrance, foreground rocks, and gold.
+
+The three paid silhouettes are a braced horizontal header, a compact hoist above the header, and a broad sloped canopy with lights set into the eave. Binary comparison verified identical method IL and Ooze atlas bytes between 0.1.2 and 0.1.3.
+
+The private Human run on 0.8.070 loaded the exact local 0.1.3 package DLL and captured levels 1 through 4 at both shafts. It observed the native renderer at every level and the first attachment at level 2.

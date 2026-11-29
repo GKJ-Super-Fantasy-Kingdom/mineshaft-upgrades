@@ -83,44 +83,34 @@ def site_attachment(site, level, lit=False):
                 lamp(x, 15, SLATE)
         return image
 
-    # Preserve the timber face and the deposits. Caps show that the braces wrap over the sides.
-    for x in (7, 22):
-        block(x, x + 3, 10, 21, STEEL_EDGE, IRON)
-        line([(x + 1, 11), (x + 1, 17)], IRON_LIGHT)
-        d.point((x + 1, 14), fill=BRASS)
-        footing = x + 1 if site == "Gold" and x == 7 else x - 1
-        block(footing, footing + 5, 22, 25, IRON_LIGHT, IRON)
+    # Keep the shaft, doorway, and every foreground pixel below the header clear.
+    if level <= 3:
+        block(8, 24, 8, 11, WOOD_LIGHT, WOOD)
+        for x in (10, 22):
+            box(x - 1, 8, x + 1, 10, IRON)
+            d.point((x, 8), fill=STEEL_EDGE)
 
     if level == 3:
-        # The open frame sits on the braces. The high axle and drum sit behind its front beam.
-        for x in (9, 21):
-            block(x, x + 3, 5, 12, IRON_LIGHT, WOOD)
-            line([(x + 1, 6), (x + 1, 9)], WOOD_LIGHT)
-        box(17, 3, 27, 8, INK)
-        box(18, 4, 25, 7, BRASS)
-        line([(18, 4), (25, 4)], WOOD_LIGHT)
-        d.ellipse((24, 3, 28, 8), fill=INK)
-        d.ellipse((25, 4, 27, 7), fill=BRASS)
-        d.point((26, 5), fill=signal)
-        block(8, 24, 4, 7, STEEL_EDGE, IRON)
-        line([(24, 8), (24, 14)], INK)
-        d.point((24, 12), fill=STEEL_EDGE)
+        # One compact hoist sits directly on the header beam, with an open gap below the drum.
+        box(13, 4, 15, 8, INK)
+        box(20, 4, 22, 8, INK)
+        line([(14, 5), (14, 7)], IRON_LIGHT)
+        line([(21, 5), (21, 7)], IRON)
+        block(12, 22, 3, 6, STEEL_EDGE, IRON, depth=1)
+        d.ellipse((18, 2, 23, 7), fill=INK)
+        d.ellipse((19, 3, 22, 6), fill=BRASS)
+        d.point((20, 4), fill=signal)
 
     if level == 4:
-        # A full roof plane slopes from a high rear seam to the lower front eave.
-        poly([(4, 11), (8, 3), (12, 1), (21, 1), (25, 3), (28, 11),
-              (28, 14), (4, 14)], INK)
-        poly([(6, 10), (9, 4), (12, 2), (21, 2), (24, 4), (26, 10)], SLATE)
-        poly([(9, 4), (12, 2), (21, 2), (24, 4)], SLATE_LIGHT)
-        line([(10, 5), (22, 5)], SLATE_LIGHT)
-        line([(8, 8), (24, 8)], SLATE_LIGHT)
-        line([(15, 5), (15, 7)], IRON)
-        line([(19, 8), (20, 10)], IRON)
-        line([(5, 11), (27, 11)], STEEL_EDGE)
-        box(6, 12, 26, 13, WOOD)
-        line([(7, 12), (24, 12)], WOOD_LIGHT)
-        for x in (7, 21):
-            lamp(x, 16, WOOD_LIGHT)
+        # One broad canopy with a visible roof plane. Both lights sit inside its front edge.
+        poly([(6, 8), (11, 1), (21, 1), (26, 8), (26, 12), (6, 12)], INK)
+        poly([(8, 8), (12, 2), (20, 2), (24, 8)], SLATE)
+        poly([(11, 4), (12, 2), (20, 2), (21, 4)], SLATE_LIGHT)
+        line([(10, 6), (22, 6)], SLATE_LIGHT)
+        line([(7, 9), (25, 9)], STEEL_EDGE)
+        box(8, 10, 24, 11, WOOD)
+        for x in (10, 21):
+            box(x, 10, x + 1, 11, signal)
     return image
 
 
