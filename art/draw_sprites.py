@@ -9,6 +9,8 @@ WOOD = "#724734"
 WOOD_LIGHT = "#b47a51"
 IRON = "#545461"
 IRON_LIGHT = "#96969f"
+STEEL_EDGE = "#b9b6b3"
+BRASS = "#bf894c"
 
 
 def site_attachment(site, level, lit=False):
@@ -23,63 +25,74 @@ def site_attachment(site, level, lit=False):
     def box(x0, y0, x1, y1, color):
         d.rectangle((x0, y0, x1, y1), fill=color)
 
-    def line(points, color):
-        d.line(points, fill=color)
+    def line(points, color, width=1):
+        d.line(points, fill=color, width=width)
+
+    def lamp(x, y, mount):
+        box(x, y, x + 4, y + 5, INK)
+        box(x + 1, y + 1, x + 3, y + 3, mount)
+        box(x + 1, y + 2, x + 2, y + 3, signal)
+        d.point((x + 1, y + 2), fill="#fff0ac" if lit else signal)
 
     if site == "Ooze":
         # Edge brackets and fittings leave the pool and its wheel visible.
-        for x in (5, 24):
-            box(x, 20, x + 2, 25, INK)
-            box(x + 1, 21, x + 1, 24, IRON)
-            d.point((x + 1, 22), fill=IRON_LIGHT)
-        box(7, 25, 9, 26, IRON)
-        box(22, 25, 24, 26, IRON)
+        for x, foot in ((4, 7), (24, 22)):
+            box(x, 17, x + 3, 26, INK)
+            box(x + 1, 18, x + 2, 24, IRON)
+            line([(x + 1, 18), (x + 1, 22)], STEEL_EDGE)
+            box(foot, 24, foot + 2, 26, IRON_LIGHT)
+            d.point((x + 2, 23), fill=BRASS)
         if level >= 3:
-            line([(24, 24), (27, 24), (27, 20), (29, 20), (29, 16)], INK)
-            line([(25, 25), (28, 25), (28, 21), (30, 21), (30, 17)], INK)
-            line([(25, 24), (28, 24), (28, 20), (30, 20), (30, 17)], IRON_LIGHT)
-            box(28, 15, 30, 16, IRON)
-            d.point((29, 15), fill=signal)
+            # A tall elbow with a brass valve reads as one shape at world scale.
+            elbow = [(24, 25), (28, 25), (28, 13), (26, 13), (26, 10)]
+            line(elbow, INK, width=5)
+            line(elbow, IRON_LIGHT, width=3)
+            line([(27, 22), (27, 15)], STEEL_EDGE)
+            box(24, 8, 28, 10, INK)
+            box(25, 9, 27, 9, BRASS)
+            box(27, 15, 30, 17, INK)
+            box(28, 15, 29, 16, signal)
         if level == 4:
-            # A short stone rim and indicator lamps keep the center open.
-            box(8, 26, 23, 28, INK)
-            box(9, 26, 22, 27, IRON)
-            line([(11, 26), (14, 26)], IRON_LIGHT)
-            line([(18, 26), (21, 26)], IRON_LIGHT)
-            box(4, 7, 7, 12, INK)
-            box(5, 8, 6, 10, IRON)
-            d.point((6, 9), fill=signal)
-            box(25, 7, 28, 10, INK)
-            box(26, 8, 27, 9, IRON)
-            d.point((26, 8), fill=signal)
+            # Only the outer rim grows. The native basin and wheel remain open.
+            d.polygon([(3, 23), (7, 23), (7, 26), (24, 26),
+                       (24, 23), (29, 23), (29, 28), (26, 30),
+                       (6, 30), (3, 28)], fill=INK)
+            line([(4, 25), (6, 25), (6, 27), (25, 27), (25, 25), (28, 25)],
+                 IRON_LIGHT, width=2)
+            line([(8, 28), (23, 28)], IRON)
+            for x in (3, 24):
+                box(x + 1, 15, x + 2, 23, INK)
+                lamp(x, 11, IRON_LIGHT)
         return image
 
-    # Clamp iron straps to the ends of the existing timber. The broad front,
-    # black entrance, and surrounding mineral deposits remain recognizable.
+    # Broader straps frame the timber and doorway without covering the sign.
     for x in (8, 22):
-        box(x, 9, x + 1, 16, INK)
-        line([(x, 10), (x, 15)], IRON)
-        d.point((x, 11), fill=IRON_LIGHT)
-        d.point((x, 14), fill=IRON_LIGHT)
+        box(x, 8, x + 2, 19, INK)
+        box(x + 1, 9, x + 1, 17, IRON_LIGHT)
+        line([(x + 1, 10), (x + 1, 12)], STEEL_EDGE)
+        d.point((x + 1, 15), fill=BRASS)
+        box(x - 1, 18, x + 2, 19, IRON)
 
     if level >= 3:
-        # An offset pulley attaches to the upper edge of the old sign.
-        box(18, 6, 20, 9, INK)
-        line([(19, 7), (19, 9)], WOOD_LIGHT)
-        box(19, 4, 22, 6, INK)
-        box(20, 5, 22, 5, IRON_LIGHT)
-        line([(22, 6), (22, 8)], IRON)
-        d.point((22, 8), fill=signal)
+        # A round, raised hoist changes the outline above one side of the shaft.
+        box(20, 4, 22, 9, INK)
+        line([(21, 5), (21, 8)], WOOD_LIGHT)
+        d.ellipse((20, 1, 27, 8), fill=INK)
+        d.ellipse((21, 2, 26, 7), fill=BRASS)
+        d.ellipse((22, 3, 25, 6), fill=IRON)
+        box(23, 4, 24, 5, signal)
+        line([(26, 7), (26, 13), (25, 13)], INK)
+        d.point((26, 11), fill=STEEL_EDGE)
 
     if level == 4:
-        # Add a shallow cap and small lamps. Keep the original front face.
-        line([(9, 8), (12, 5), (17, 5), (19, 7), (23, 7)], INK)
-        line([(10, 8), (13, 6), (17, 6), (19, 8), (23, 8)], WOOD)
-        line([(13, 6), (16, 6)], WOOD_LIGHT)
-        for x in (8, 23):
-            box(x, 18, x + 2, 21, INK)
-            box(x + 1, 18, x + 1, 20, signal)
-            d.point((x + 1, 21), fill=WOOD_LIGHT)
+        # The roof reads as a wide silhouette; the two lamps frame the entrance.
+        d.polygon([(5, 8), (10, 3), (20, 3), (26, 7), (27, 9), (5, 9)], fill=INK)
+        d.polygon([(7, 7), (11, 4), (19, 4), (24, 7)], fill=IRON)
+        line([(7, 7), (11, 4), (19, 4), (24, 7)], STEEL_EDGE)
+        line([(7, 8), (25, 8)], WOOD)
+        d.point((15, 6), fill=BRASS)
+        for x in (7, 22):
+            lamp(x, 16, WOOD_LIGHT)
     return image
 
 

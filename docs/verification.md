@@ -22,13 +22,13 @@ python package.py
 
 The native asset check uses UnityPy and reads the installed scene, prefab, and English localization data. The tier fixture runs without game dependencies. Pillow regenerates the original sprite atlases with `python art/draw_sprites.py`.
 
-## Private Human QA
+## 0.1.0 Private Human QA
 
 The purchase test used a byte-verified copy of progressed Human profile slot 2, saved on day 34. The base game moved its calendar to day 4 on load. Both native Mineshafts and the existing rail routes were present. The test used a virtual mouse for the 8-Board purchase and a virtual controller for 16 and 32. It checked insufficient funds, the cap, the other Mineshaft's independent level, the native extraction multiplier, and the original renderer with each tier's attachments.
 
 The purchase run wrote the tier into the native checkpoint. A fresh private player then loaded the exact purchased checkpoint through title Continue and the tavern. It verified the same loaded run, the saved material balance, level 4, the native sprite beneath the final attachments, and the revised production label in the building panel. Comparing the purchase and final build IL found changes only in the benefit wording. The embedded sprite bytes matched.
 
-## Private Undead QA
+## 0.1.0 Private Undead QA
 
 The final package was tested on a copied day 20 Undead run. The probe built the Ooze Pool through the native repair callback, dismissed its tutorial and advanced the castle's native storage milestones on the disposable copy. The virtual controller opened the pool and bought each upgrade for 8, 16 and 32 Block. The run verified insufficient funds, the cap, and the unchanged native sprite beneath each tier's attachments.
 
@@ -37,3 +37,11 @@ The pool's native morning method produced one base unit and three extra Ooze at 
 ## Coverage
 
 The linked Sewage duration hook and target binding were checked against the installed assembly. The two private purchase runs exercised the Human rail setup and the unconnected Undead pool. Controller assertions used in-process virtual devices. The final archive was checked against the exact Release DLL and the native Save and Continue receipts.
+
+## 0.1.1 Sprite Update
+
+Level 1 uses the native renderer and animation. Level 2 uses wider braces with distinct edges. Level 3 adds a raised hoist above the Human shaft or a tall valve pipe to the right of the Ooze Pool. Level 4 broadens the silhouette with a canopy or basin rim and adds twin work lights.
+
+The two builds have identical method signatures and IL. The same nine embedded atlas names cover the paid tiers. Each contains revised sprite frames, with the game drawing the original building beneath the attachments.
+
+Private 0.8.070 runs captured levels 1 through 4 at the Human Stone Mineshaft, Human Gold Mineshaft and Undead Ooze Pool. The recorded native sprite stayed present on all three sites. The first attachment appeared after the first purchase. The runs loaded the verified local 0.1.1 package DLL.
