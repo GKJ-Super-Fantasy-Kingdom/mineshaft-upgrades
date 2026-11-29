@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+- Animate the working Human shafts at levels 2–4 with a swinging lantern, a turning hoist that raises and lowers an ore bucket, and a reciprocating guide mechanism.
+- Match the native Human mine outlines and strengthen the contrast between wood, stone, metal, ore and shadows.
+
 ## 0.1.6
 
 - Thin the paid-tier Ooze Pool outlines and clarify the basin, pump and filtration surfaces from the angled top-down view.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using SuperFantasyKingdom;
 using SuperFantasyKingdom.Buildings;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -20,6 +21,7 @@ namespace MineshaftUpgrades
             foreach (var site in new[] { Site.Stone, Site.Gold, Site.Ooze })
             for (int level = 2; level <= Tier.MaxLevel; level++)
             {
+                int frameCount = site == Site.Ooze ? 2 : 8;
                 using (var stream = assembly.GetManifestResourceStream($"MineshaftUpgrades.Art.{site}{level}.png"))
                 using (var bytes = new MemoryStream())
                 {
@@ -27,17 +29,17 @@ namespace MineshaftUpgrades
                         throw new InvalidDataException($"Missing sprite atlas for {site} level {level}.");
 
                     stream.CopyTo(bytes);
-                    var texture = new Texture2D(64, 32, TextureFormat.RGBA32, mipChain: false)
+                    var texture = new Texture2D(frameCount * 32, 32, TextureFormat.RGBA32, mipChain: false)
                     {
                         filterMode = FilterMode.Point,
                         wrapMode = TextureWrapMode.Clamp
                     };
                     Textures.Add(texture);
                     if (!ImageConversion.LoadImage(texture, bytes.ToArray(), markNonReadable: true) ||
-                        texture.width != 64 || texture.height != 32)
+                        texture.width != frameCount * 32 || texture.height != 32)
                         throw new InvalidDataException($"Invalid sprite atlas for {site} level {level}.");
 
-                    var frames = new Sprite[2];
+                    var frames = new Sprite[frameCount];
                     Art.Add((site, level), frames);
                     for (int frame = 0; frame < frames.Length; frame++)
                     {
@@ -67,7 +69,8 @@ namespace MineshaftUpgrades
                 Active.Add(appearance);
             }
             var wheel = site == Site.Ooze ? mine.transform.Find("Square")?.GetComponent<SpriteRenderer>() : null;
-            appearance.SetTier(mine.GetSpriteRenderer(), frames, wheel);
+            var worker = site == Site.Ooze ? null : mine.GetBuildingAnimator();
+            appearance.SetTier(mine.GetSpriteRenderer(), frames, worker, wheel);
         }
 
         internal static void Forget(MineAppearance appearance) => Active.Remove(appearance);
@@ -101,13 +104,15 @@ namespace MineshaftUpgrades
     {
         private SpriteRenderer source;
         private SpriteRenderer poolWheel;
+        private BuildingAnimator worker;
+        private float? workStarted;
         private int nativeOrder;
         private int wheelOrder;
         private Sprite nativeFrame;
         private Sprite displayedFrame;
         private Sprite[] frames;
 
-        internal void SetTier(SpriteRenderer target, Sprite[] sprites, SpriteRenderer wheel)
+        internal void SetTier(SpriteRenderer target, Sprite[] sprites, BuildingAnimator animator, SpriteRenderer wheel)
         {
             if (source != target || poolWheel != wheel)
             {
@@ -122,6 +127,9 @@ namespace MineshaftUpgrades
                 wheelOrder = poolWheel.sortingOrder;
             }
 
+            if (frames != sprites || worker != animator)
+                workStarted = null;
+            worker = animator;
             frames = sprites;
             enabled = true;
             LateUpdate();
@@ -146,7 +154,22 @@ namespace MineshaftUpgrades
             if (source.sprite != displayedFrame || displayedFrame == null)
                 nativeFrame = source.sprite;
 
-            displayedFrame = frames[((int)(Time.time * 3) & 1) != 0 ? 1 : 0];
+            int frame = 0;
+            if (frames.Length == 2)
+            {
+                frame = (int)(Time.time * 3) & 1;
+            }
+            else if (worker != null && worker.isActiveAndEnabled)
+            {
+                workStarted ??= Time.time;
+                frame = (int)((Time.time - workStarted.Value) * 5) % frames.Length;
+            }
+            else
+            {
+                workStarted = null;
+            }
+
+            displayedFrame = frames[frame];
             if (source.sprite != displayedFrame)
                 source.sprite = displayedFrame;
         }
@@ -166,6 +189,7 @@ namespace MineshaftUpgrades
 
             nativeFrame = null;
             displayedFrame = null;
+            workStarted = null;
             frames = null;
             enabled = false;
         }

@@ -19,6 +19,40 @@ BRASS = "#c68b4b"
 BRASS_LIGHT = "#e7bd75"
 WATER = "#638b32"
 WATER_LIGHT = "#a9ca5a"
+MINE_FRAMES = 8
+
+# Match the native Stone Vein, Gold Vein and Quarry material ramps. Each
+# replacement applies only to the paid Human worksite sprites.
+MINE_COLORS = {
+    INK: "#060608",
+    SHAFT: "#242234",
+    "#493b46": "#322b28",
+    WOOD_DARK: "#71413b",
+    WOOD: "#bb7547",
+    WOOD_LIGHT: "#dba463",
+    "#c7925c": "#e3ae69",
+    "#9f6947": "#995434",
+    "#d4a065": "#edb875",
+    IRON: "#4a5462",
+    IRON_LIGHT: "#8b93af",
+    STONE: "#6d758d",
+    STONE_LIGHT: "#b3b9d1",
+    "#7b6c62": "#686078",
+    "#ae9780": "#a7a0b5",
+    SLATE: "#354853",
+    "#59727d": "#537883",
+    SLATE_LIGHT: "#8cb0b4",
+    BRASS: "#f9a31b",
+    BRASS_LIGHT: "#ffd541",
+    "#ffe6a4": "#ffeb9d",
+    "#88632e": "#be6817",
+    "#ce9e46": "#fa6a0a",
+    "#ffd66b": "#ffd541",
+}
+MINE_RGBA = {
+    (*ImageColor.getrgb(source), 255): (*ImageColor.getrgb(target), 255)
+    for source, target in MINE_COLORS.items()
+}
 
 
 def soften_interior_ink(image, seam_color="#493b46"):
@@ -99,10 +133,44 @@ def mineral_outcrops(draw, site, level):
             draw.point((x + 1, y + 2), fill="#ffd66b" if x == 0 else "#ce9e46")
 
 
-def mineshaft_sprite(site, level, lit):
+def draw_mine_motion(draw, site, level, frame):
+    if level == 2:
+        # The work lantern swings inside the doorway, under the timber header.
+        x = (16, 17, 18, 17, 16, 15, 14, 15)[frame]
+        draw.line(((16, 14), (x, 17)), fill=IRON_LIGHT)
+        draw.rectangle((x - 1, 17, x + 1, 19), fill="#141013")
+        draw.point((x, 18), fill=BRASS_LIGHT)
+        return
+
+    if level == 3:
+        # The drum turns as the rope pays out and winds the ore bucket back up.
+        draw.ellipse((14, 10, 20, 16), fill=INK)
+        draw.ellipse((15, 11, 19, 15), fill="#a76321")
+        spoke = ((17, 11), (18, 12), (19, 13), (18, 14),
+                 (17, 15), (16, 14), (15, 13), (16, 12))[frame]
+        draw.line(((17, 13), spoke), fill=BRASS_LIGHT)
+        draw.point((17, 13), fill=IRON_LIGHT)
+        y = (17, 18, 20, 21, 21, 20, 18, 17)[frame]
+        draw.line(((18, 15), (18, y)), fill=IRON_LIGHT)
+        draw.rectangle((16, y, 20, y + 2), fill="#141013")
+        draw.line(((17, y + 1), (19, y + 1)), fill=STONE_LIGHT if site == "Stone" else BRASS_LIGHT)
+        draw.line(((17, y + 2), (19, y + 2)), fill=IRON)
+        return
+
+    # A guided crosshead cycles just inside the iron-lined portal.
+    y = (17, 18, 19, 20, 20, 19, 18, 17)[frame]
+    for x in (13, 19):
+        draw.line(((x, 15), (x, 21)), fill=IRON)
+        draw.line(((x, 15), (x, y)), fill=IRON_LIGHT)
+    draw.rectangle((13, y, 19, y + 1), fill="#141013")
+    draw.line(((14, y), (18, y)), fill=SLATE_LIGHT)
+    draw.point((16, y + 1), fill=BRASS_LIGHT)
+
+
+def mineshaft_sprite(site, level, frame):
     image = Image.new("RGBA", (32, 32))
     draw = ImageDraw.Draw(image)
-    light = "#ffe6a4" if lit else BRASS
+    light = "#ffe6a4"
     mineral_wall, mineral_edge = ("#7b6c62", "#ae9780") if site == "Gold" else (STONE, STONE_LIGHT)
     wall = WOOD if level == 2 else mineral_wall
     ledge = WOOD_LIGHT if level == 2 else mineral_edge
@@ -176,9 +244,6 @@ def mineshaft_sprite(site, level, lit):
             draw.line(((6, 10), (26, 10)), fill=IRON_LIGHT)
             draw.rectangle((6, 11, 26, 13), fill=wall)
             draw.line(((8, 12), (22, 12)), fill=IRON)
-            draw.ellipse((18, 10, 23, 15), fill=INK)
-            draw.ellipse((19, 11, 22, 14), fill=BRASS)
-            draw.point((20, 12), fill=light)
         else:
             # A low, broad sheet-metal canopy recedes from a straight front eave.
             draw.polygon(((3, 9), (8, 4), (23, 4), (28, 9),
@@ -194,10 +259,12 @@ def mineshaft_sprite(site, level, lit):
                 draw.rectangle((x, 11, x + 1, 12), fill=light)
             draw.line(((13, 11), (18, 11)), fill=BRASS)
 
+    draw_mine_motion(draw, site, level, frame)
     mineral_outcrops(draw, site, level)
     ore_stock(draw, site, level)
     mine_supply(draw, level, light)
     soften_interior_ink(image)
+    image.putdata([MINE_RGBA.get(pixel, pixel) for pixel in image.getdata()])
     return image
 
 
@@ -263,10 +330,11 @@ def ooze_sprite(level, lit):
 def main():
     for site in ("Stone", "Gold", "Ooze"):
         for level in range(2, 5):
-            atlas = Image.new("RGBA", (64, 32))
-            for frame in range(2):
+            frame_count = 2 if site == "Ooze" else MINE_FRAMES
+            atlas = Image.new("RGBA", (32 * frame_count, 32))
+            for frame in range(frame_count):
                 sprite = (ooze_sprite(level, lit=bool(frame)) if site == "Ooze"
-                          else mineshaft_sprite(site, level, lit=bool(frame)))
+                          else mineshaft_sprite(site, level, frame))
                 atlas.paste(sprite, (frame * 32, 0))
             atlas.save(ROOT / f"{site}{level}.png")
 

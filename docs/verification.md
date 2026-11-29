@@ -87,3 +87,11 @@ The paid Ooze sprites reserve hard ink for the exposed contour and use softer se
 The private visual check found that the terrain tinted the paid basin at the native draw order. The game resets the basin order on hover. The paid appearance reapplies its offsets at draw time, raising the basin and its separately rendered wheel one order. Clearing that appearance restores the native orders.
 
 The private Undead run loaded the final DLL and captured levels 1 through 4. It observed the native sprite and native basin and wheel orders at level 1, then confirmed the raised order and native wheel at each paid tier. Reset and reapply restored the native appearance and then the paid one. The world captures show the stone and metal surfaces above the terrain tint.
+
+## 0.1.7 Human Work Animations
+
+The paid Stone and Gold tiers use the native shaft and Quarry ink color and stronger material ramps. Pixel checks confirmed that all six atlases kept their previous silhouette and that their moving pixels stayed inside the entrance and hoist area. The level 3 ore bucket travels four sprite pixels. The three Ooze atlases and package icon match their previous bytes.
+
+Both shafts follow the native BuildingAnimator work state. In the private 0.8.070 capture, all six paid designs cycled through eight sprite frames at normal game speed. Gold was already working. The probe started the native animator on idle Stone and confirmed each tier returned to its rest pose after it stopped. The run also verified the native level 1 sprites, three prices, insufficient funds, cap, and a native save.
+
+The recording used the final local 0.1.7 ZIP with SHA-256 f26034fb7fe8fac9f68a2dae2313379140a8ad86cb6e46d4656f72111a81bf9e.
