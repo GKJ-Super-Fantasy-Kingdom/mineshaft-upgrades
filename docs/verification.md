@@ -79,3 +79,11 @@ Level 2 uses several wood tones to show grain and plank seams. Level 3 has a ste
 The sprite check verified transparent gaps between both deposits and the shaft, and between the deposits and the lower props. It also checked the low level 4 canopy and visible ore on the Gold frames. Hard ink stays on the silhouette, with a softer seam color for fully enclosed pixels. Binary comparison found identical method IL and Ooze textures, with six revised Human atlases.
 
 The private Human run on 0.8.070 loaded the verified 0.1.5 package DLL and captured all four levels at both shafts. It observed the native level 1 sprites and all six revised paid designs.
+
+## 0.1.6 Ooze Pool Perspective
+
+The paid Ooze sprites reserve hard ink for the exposed contour and use softer seams across the interior. A lighter rim shows the top plane above a darker front wall. The open pail, oval pump lid, and vented filter tops follow that projection. Level 1 uses the native basin sprite and wheel.
+
+The private visual check found that the terrain tinted the paid basin at the native draw order. The game resets the basin order on hover. The paid appearance reapplies its offsets at draw time, raising the basin and its separately rendered wheel one order. Clearing that appearance restores the native orders.
+
+The private Undead run loaded the final DLL and captured levels 1 through 4. It observed the native sprite and native basin and wheel orders at level 1, then confirmed the raised order and native wheel at each paid tier. Reset and reapply restored the native appearance and then the paid one. The world captures show the stone and metal surfaces above the terrain tint.

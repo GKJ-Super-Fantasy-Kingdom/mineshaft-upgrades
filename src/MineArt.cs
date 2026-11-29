@@ -66,7 +66,8 @@ namespace MineshaftUpgrades
                 appearance = mine.gameObject.AddComponent<MineAppearance>();
                 Active.Add(appearance);
             }
-            appearance.SetTier(mine.GetSpriteRenderer(), frames);
+            var wheel = site == Site.Ooze ? mine.transform.Find("Square")?.GetComponent<SpriteRenderer>() : null;
+            appearance.SetTier(mine.GetSpriteRenderer(), frames, wheel);
         }
 
         internal static void Forget(MineAppearance appearance) => Active.Remove(appearance);
@@ -99,16 +100,26 @@ namespace MineshaftUpgrades
     public sealed class MineAppearance : MonoBehaviour
     {
         private SpriteRenderer source;
+        private SpriteRenderer poolWheel;
+        private int nativeOrder;
+        private int wheelOrder;
         private Sprite nativeFrame;
         private Sprite displayedFrame;
         private Sprite[] frames;
 
-        internal void SetTier(SpriteRenderer target, Sprite[] sprites)
+        internal void SetTier(SpriteRenderer target, Sprite[] sprites, SpriteRenderer wheel)
         {
-            if (source != target)
+            if (source != target || poolWheel != wheel)
             {
                 Restore();
                 source = target;
+                poolWheel = wheel;
+            }
+
+            if (frames == null && poolWheel != null)
+            {
+                nativeOrder = source.sortingOrder;
+                wheelOrder = poolWheel.sortingOrder;
             }
 
             frames = sprites;
@@ -121,8 +132,17 @@ namespace MineshaftUpgrades
             if (source == null || frames == null)
                 return;
 
+            // Native hover resets the body's order. Reapply the two offsets before rendering.
+            if (poolWheel != null)
+            {
+                if (source.sortingOrder != nativeOrder + 1)
+                    source.sortingOrder = nativeOrder + 1;
+                if (poolWheel.sortingOrder != wheelOrder + 1)
+                    poolWheel.sortingOrder = wheelOrder + 1;
+            }
+
             // Track any frame the native animator wrote this update so reset can restore it.
-            // Keep the native renderer's position, tint, shading and sorting.
+            // Keep the native renderer's position, tint and shading.
             if (source.sprite != displayedFrame || displayedFrame == null)
                 nativeFrame = source.sprite;
 
@@ -135,6 +155,14 @@ namespace MineshaftUpgrades
         {
             if (source != null && displayedFrame != null && source.sprite == displayedFrame)
                 source.sprite = nativeFrame;
+
+            if (frames != null && poolWheel != null)
+            {
+                if (source != null && source.sortingOrder == nativeOrder + 1)
+                    source.sortingOrder = nativeOrder;
+                if (poolWheel.sortingOrder == wheelOrder + 1)
+                    poolWheel.sortingOrder = wheelOrder;
+            }
 
             nativeFrame = null;
             displayedFrame = null;

@@ -21,12 +21,12 @@ WATER = "#638b32"
 WATER_LIGHT = "#a9ca5a"
 
 
-def soften_mineshaft_seams(image):
+def soften_interior_ink(image, seam_color="#493b46"):
     """Reserve hard ink for the silhouette and use a softer tone for interior seams."""
     interior = image.getchannel("A").filter(ImageFilter.MinFilter(3)).load()
     pixels = image.load()
     outline = (*ImageColor.getrgb(INK), 255)
-    seam = (*ImageColor.getrgb("#493b46"), 255)
+    seam = (*ImageColor.getrgb(seam_color), 255)
     for y in range(1, image.height - 1):
         for x in range(1, image.width - 1):
             if interior[x, y] == 255 and pixels[x, y] == outline:
@@ -197,7 +197,7 @@ def mineshaft_sprite(site, level, lit):
     mineral_outcrops(draw, site, level)
     ore_stock(draw, site, level)
     mine_supply(draw, level, light)
-    soften_mineshaft_seams(image)
+    soften_interior_ink(image)
     return image
 
 
@@ -205,40 +205,38 @@ def ooze_sprite(level, lit):
     image = Image.new("RGBA", (32, 32))
     draw = ImageDraw.Draw(image)
     light = "#ddf397" if lit else "#8eac5a"
-    # The wheel is a separate native renderer. Its center stays open above the liquid.
+    # The native wheel sits over the liquid. The light rim is a top plane, the dark band a front wall.
     draw.polygon(((8, 9), (23, 9), (27, 13), (27, 24),
-                  (23, 29), (8, 29), (4, 24), (4, 13)), fill=INK)
-    draw.polygon(((9, 10), (22, 10), (26, 13), (26, 23),
-                  (22, 28), (9, 28), (5, 23), (5, 13)), fill=STONE)
-    draw.polygon(((9, 10), (22, 10), (26, 13), (23, 14),
-                  (8, 14), (5, 13)), fill=STONE_LIGHT)
-    draw.polygon(((9, 14), (22, 14), (24, 16), (24, 22),
-                  (21, 26), (10, 26), (7, 22), (7, 16)), fill=INK)
-    draw.polygon(((10, 15), (21, 15), (23, 17), (23, 22),
-                  (21, 25), (10, 25), (8, 22), (8, 17)), fill=WATER)
-    draw.line(((11, 24), (20, 24)), fill=WATER_LIGHT)
-    draw.point((9, 19), fill=light)
-    draw.point((22, 20), fill=light)
+                  (23, 29), (8, 29), (4, 24), (4, 13)), fill="#565461", outline=INK)
+    draw.polygon(((9, 10), (22, 10), (26, 13), (26, 22),
+                  (22, 26), (9, 26), (5, 22), (5, 13)), fill=STONE_LIGHT)
+    draw.polygon(((10, 12), (21, 12), (24, 15), (24, 21),
+                  (21, 24), (10, 24), (7, 21), (7, 15)), fill="#434e39")
+    draw.polygon(((10, 13), (21, 13), (23, 15), (23, 21),
+                  (21, 23), (10, 23), (8, 21), (8, 15)), fill=WATER)
+    draw.line(((10, 22), (12, 23), (20, 23), (22, 21)), fill=WATER_LIGHT)
+    draw.line(((10, 25), (21, 25)), fill="#b2afba")
+    draw.line(((9, 27), (22, 27)), fill=STONE)
+    draw.point((9, 18), fill=light)
+    draw.point((22, 19), fill=light)
 
     if level == 2:
-        # A low capped rim, a sample tray and an open collection pail.
-        draw.line(((8, 26), (10, 27), (21, 27), (23, 26)), fill=STONE_LIGHT)
+        # The tray and open pail show their tops from the same camera angle.
         facing_block(draw, 1, 24, 6, 29, WOOD_LIGHT, WOOD)
         draw.point((3, 26), fill=light)
-        draw.rectangle((26, 25, 30, 30), fill=INK)
-        draw.rectangle((27, 26, 29, 29), fill=WOOD)
-        draw.ellipse((26, 23, 30, 27), fill=INK)
-        draw.line(((27, 25), (29, 25)), fill=WATER_LIGHT)
+        draw.rectangle((26, 25, 30, 30), fill=WOOD, outline=INK)
+        draw.ellipse((26, 23, 30, 27), fill=WOOD_LIGHT, outline=INK)
+        draw.line(((27, 25), (29, 25)), fill=WATER)
     elif level == 3:
         # A bolted pump connects to the rim, with a separate stop valve and receiving canister.
-        draw.line(((7, 25), (10, 27), (21, 27), (23, 25)), fill=IRON_LIGHT)
-        draw.rectangle((24, 11, 31, 22), fill=INK)
-        draw.rectangle((25, 12, 30, 21), fill=SLATE)
+        draw.line(((8, 26), (10, 27), (21, 27), (23, 26)), fill=IRON_LIGHT)
+        draw.rectangle((24, 11, 31, 22), fill=SLATE, outline=INK)
         draw.line(((26, 14), (26, 19)), fill=SLATE_LIGHT)
-        draw.ellipse((24, 8, 31, 13), fill=INK)
-        draw.ellipse((25, 9, 30, 12), fill=SLATE_LIGHT)
+        draw.line(((30, 13), (30, 21)), fill="#354853")
+        draw.ellipse((24, 8, 31, 13), fill=SLATE_LIGHT, outline=INK)
+        draw.line(((26, 9), (29, 9)), fill="#9cabb2")
         draw.point((27, 10), fill=light)
-        draw.line(((24, 18), (30, 18)), fill=INK)
+        draw.line(((25, 18), (30, 18)), fill="#354853")
         draw.line(((27, 21), (27, 23), (23, 23)), fill=IRON_LIGHT)
         facing_block(draw, 1, 17, 6, 23, IRON_LIGHT, IRON)
         draw.line(((2, 19), (5, 19)), fill=BRASS_LIGHT)
@@ -247,16 +245,18 @@ def ooze_sprite(level, lit):
     else:
         # Paired filter housings feed the basin. The wide front apron has a drain grate.
         for left in (1, 23):
-            facing_block(draw, left, 9, left + 7, 23, STONE_LIGHT, SLATE, depth=5)
-            draw.line(((left + 2, 11), (left + 5, 11)), fill=SLATE)
-            draw.line(((left + 2, 13), (left + 5, 13)), fill=SLATE)
-            draw.line(((left + 1, 21), (left + 6, 21)), fill=INK)
+            facing_block(draw, left, 8, left + 7, 23, STONE_LIGHT, SLATE, depth=6)
+            draw.line(((left + 2, 10), (left + 5, 10)), fill=SLATE)
+            draw.line(((left + 2, 12), (left + 5, 12)), fill=SLATE)
+            draw.line(((left + 1, 14), (left + 6, 14)), fill="#b2afba")
+            draw.line(((left + 1, 21), (left + 6, 21)), fill="#354853")
             draw.rectangle((left + 2, 17, left + 4, 18), fill=light)
             facing_block(draw, left + 1, 25, left + 6, 30, SLATE_LIGHT, IRON)
             draw.point((left + 3, 28), fill=light)
         facing_block(draw, 8, 25, 23, 31, STONE_LIGHT, STONE, depth=4)
         for x in range(11, 21, 2):
-            draw.line(((x, 27), (x, 29)), fill=INK)
+            draw.line(((x, 27), (x, 29)), fill="#434954")
+    soften_interior_ink(image, "#3d414b")
     return image
 
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+- Thin the paid-tier Ooze Pool outlines and clarify the basin, pump and filtration surfaces from the angled top-down view.
+- Draw the paid basin above the green terrain tint and the native wheel above the basin.
+
 ## 0.1.5
 
 - Texture the level 2 Human timberwork, tuck the level 3 hoist under a stepped roof, and fit a low metal canopy at level 4.
