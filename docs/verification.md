@@ -95,3 +95,11 @@ The paid Stone and Gold tiers use the native shaft and Quarry ink color and stro
 Both shafts follow the native BuildingAnimator work state. In the private 0.8.070 capture, all six paid designs cycled through eight sprite frames at normal game speed. Gold was already working. The probe started the native animator on idle Stone and confirmed each tier returned to its rest pose after it stopped. The run also verified the native level 1 sprites, three prices, insufficient funds, cap, and a native save.
 
 The recording used the final local 0.1.7 ZIP with SHA-256 f26034fb7fe8fac9f68a2dae2313379140a8ad86cb6e46d4656f72111a81bf9e.
+
+## 0.1.8 Ooze Pool Contrast
+
+The three paid Ooze atlases use the constructed Sludge Pit outline color and liquid greens, with stone and metal shades from the Undead Sewers. Pixel checks confirmed that both frames for each tier kept their original transparency and silhouettes. The six Human atlases and package icon match their previous bytes.
+
+The Day 20 Undead run on 0.8.070 captured the native Sludge Pit at level 1 and the revised art at levels 2–4. At normal game speed, the wheel cycled through twelve native sprites at each level without a probe start. The run also verified the upgrade prices, affordability, cap, native morning yield, and save.
+
+The recording used the final local 0.1.8 ZIP with SHA-256 5d590bd2e59c15ce8fdca3106833bb054be7897d8383fa9cefbf867b6b7d84e7.

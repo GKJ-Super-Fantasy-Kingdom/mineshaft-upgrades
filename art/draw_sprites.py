@@ -49,10 +49,38 @@ MINE_COLORS = {
     "#ce9e46": "#fa6a0a",
     "#ffd66b": "#ffd541",
 }
-MINE_RGBA = {
-    (*ImageColor.getrgb(source), 255): (*ImageColor.getrgb(target), 255)
-    for source, target in MINE_COLORS.items()
+
+# Use the constructed Sludge Pit's ink and Ooze colors, with dark metal and
+# bone accents from the Undead Sewers and Boneyard.
+OOZE_COLORS = {
+    INK: "#060608",
+    "#3d414b": "#1c1f24",
+    "#565461": "#333941",
+    "#434954": "#1c1f24",
+    STONE: "#4a5462",
+    STONE_LIGHT: "#8b93af",
+    "#b2afba": "#b3b9d1",
+    SLATE: "#4a5462",
+    SLATE_LIGHT: "#8b93af",
+    "#354853": "#333941",
+    "#9cabb2": "#b3b9d1",
+    IRON: "#333941",
+    IRON_LIGHT: "#6d758d",
+    WOOD: "#523632",
+    WOOD_LIGHT: "#bb7547",
+    BRASS_LIGHT: "#dfded2",
+    "#434e39": "#14a02e",
+    WATER: "#9cdb43",
+    WATER_LIGHT: "#d6f264",
+    "#8eac5a": "#59c135",
+    "#ddf397": "#d6f264",
 }
+
+
+def apply_palette(image, colors):
+    palette = {ImageColor.getcolor(old, "RGBA"): ImageColor.getcolor(new, "RGBA")
+               for old, new in colors.items()}
+    image.putdata([palette.get(pixel, pixel) for pixel in image.getdata()])
 
 
 def soften_interior_ink(image, seam_color="#493b46"):
@@ -264,7 +292,7 @@ def mineshaft_sprite(site, level, frame):
     ore_stock(draw, site, level)
     mine_supply(draw, level, light)
     soften_interior_ink(image)
-    image.putdata([MINE_RGBA.get(pixel, pixel) for pixel in image.getdata()])
+    apply_palette(image, MINE_COLORS)
     return image
 
 
@@ -324,6 +352,7 @@ def ooze_sprite(level, lit):
         for x in range(11, 21, 2):
             draw.line(((x, 27), (x, 29)), fill="#434954")
     soften_interior_ink(image, "#3d414b")
+    apply_palette(image, OOZE_COLORS)
     return image
 
 

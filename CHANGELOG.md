@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- Match the native Ooze Pool's dark outlines and vivid green liquid at levels 2–4. Deepen material shadows and brighten the metal and stone highlights.
+
 ## 0.1.7
 
 - Animate the working Human shafts at levels 2–4 with a swinging lantern, a turning hoist that raises and lowers an ore bucket, and a reciprocating guide mechanism.
