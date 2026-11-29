@@ -20,4 +20,12 @@
 
 - The Release build and local ZIP verification passed. The verifier checked the exact member set, tracked MIT license and icon bytes, Release DLL hash, plugin identity, and package version.
 - The tier fixture verified all four timed levels, unconnected Ooze bonuses, upgrade costs, and save queue replay. Checks against the installed game passed for both kingdoms. The Release DLL uses the same tier schedule for Human extraction, connected Undead production, and the upgrade panel.
-- Verification of the 0.1.9 balance change was offline. The screenshots document the art from the earlier Human 0.1.7 and Undead 0.1.8 runs. [Verification history](../verification.md)
+- Two isolated live runs on 0.8.070 loaded all 21 plugin DLLs from the exact Test - Mods profile, including the verified 0.1.9 DLL. The probe bought each tier through the live panel with a virtual controller and read the native extraction and production timers. For Undead, it made the native Ooze Pool connection before measuring level 1.
+- Both runs passed all three reductions and checked the current and next benefits in the panel. The disposable players logged native cursor errors during shutdown after the final assertions.
+- The repository screenshots document the art from the earlier Human 0.1.7 and Undead 0.1.8 runs. [Verification history](../verification.md)
+
+| Native timer | Level 1 | Level 2 | Level 3 | Level 4 |
+| --- | ---: | ---: | ---: | ---: |
+| Human Stone Mineshaft | 14 s | 12.6 s | 10.5 s | 7 s |
+| Human Gold Mineshaft | 20 s | 18 s | 15 s | 10 s |
+| Connected Undead Sewage | 19 s | 17.1 s | 14.25 s | 9.5 s |
