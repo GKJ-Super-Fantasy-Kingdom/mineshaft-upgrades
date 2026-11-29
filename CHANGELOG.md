@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5
+
+- Texture the level 2 Human timberwork, tuck the level 3 hoist under a stepped roof, and fit a low metal canopy at level 4.
+- Thin the paid-tier Human outlines and add small stone or gold-bearing outcrops beside the pillars.
+
 ## 0.1.4
 
 - Redesign paid-tier worksites and foreground equipment for both Human Mineshafts and the Undead Ooze Pool. Level 1 keeps its native art.

@@ -1,7 +1,7 @@
 """Draw original 32-pixel paid-tier buildings and the package icon."""
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
 INK = "#211b23"
@@ -19,6 +19,18 @@ BRASS = "#c68b4b"
 BRASS_LIGHT = "#e7bd75"
 WATER = "#638b32"
 WATER_LIGHT = "#a9ca5a"
+
+
+def soften_mineshaft_seams(image):
+    """Reserve hard ink for the silhouette and use a softer tone for interior seams."""
+    interior = image.getchannel("A").filter(ImageFilter.MinFilter(3)).load()
+    pixels = image.load()
+    outline = (*ImageColor.getrgb(INK), 255)
+    seam = (*ImageColor.getrgb("#493b46"), 255)
+    for y in range(1, image.height - 1):
+        for x in range(1, image.width - 1):
+            if interior[x, y] == 255 and pixels[x, y] == outline:
+                pixels[x, y] = seam
 
 
 def facing_block(draw, left, top, right, bottom, cap, face, depth=3):
@@ -73,6 +85,20 @@ def mine_supply(draw, level, light):
         draw.point((28, 28), fill=light)
 
 
+def mineral_outcrops(draw, site, level):
+    """Frame the shaft with small outcrops outside its pillars and side stations."""
+    left_top = 17 if level == 2 else 18
+    right_top = 19 if level < 4 else 20
+    for x, y in ((0, left_top), (28, right_top)):
+        ridge = 1 if x == 0 else 2
+        draw.polygon(((x, y + 2), (x + ridge, y), (x + 3, y + 1),
+                      (x + 3, y + 3), (x, y + 3)), fill=INK)
+        draw.line(((x + 1, y + 2), (x + 2, y + 2)), fill=STONE)
+        draw.point((x + ridge, y + 1), fill=STONE_LIGHT)
+        if site == "Gold":
+            draw.point((x + 1, y + 2), fill="#ffd66b" if x == 0 else "#ce9e46")
+
+
 def mineshaft_sprite(site, level, lit):
     image = Image.new("RGBA", (32, 32))
     draw = ImageDraw.Draw(image)
@@ -95,18 +121,17 @@ def mineshaft_sprite(site, level, lit):
 
     # Foundation, portal and two facing posts share the same grounded opening.
     draw.polygon(((5, 12), (8, 9), (23, 9), (26, 12),
-                  (26, 21), (23, 23), (8, 23), (5, 21)), fill=INK)
-    draw.rectangle((6, 13, 25, 21), fill=wall)
+                  (26, 21), (23, 23), (8, 23), (5, 21)), fill=wall, outline=INK)
     draw.polygon(((10, 23), (10, 15), (12, 13), (20, 13),
                   (22, 15), (22, 23)), fill=INK)
     draw.polygon(((12, 22), (12, 16), (14, 14), (18, 14),
                   (20, 16), (20, 22)), fill=SHAFT)
     if level == 4:
         # Battered stone piers carry the wide canopy and frame an iron-lined portal.
-        for x in (4, 22):
-            facing_block(draw, x, 13, x + 5, 23, ledge, wall)
-            draw.line(((x + 1, 17), (x + 4, 17)), fill=IRON)
-            draw.line(((x + 1, 21), (x + 4, 21)), fill=IRON)
+        for x in (5, 22):
+            facing_block(draw, x, 13, x + 4, 23, ledge, wall)
+            draw.line(((x + 1, 17), (x + 3, 17)), fill=IRON)
+            draw.line(((x + 1, 21), (x + 3, 21)), fill=IRON)
             draw.point((x + 1, 15), fill=ledge)
         draw.line(((10, 22), (10, 17), (13, 14), (18, 14),
                    (21, 17), (21, 22)), fill=IRON_LIGHT)
@@ -120,44 +145,59 @@ def mineshaft_sprite(site, level, lit):
 
     if level == 2:
         draw.polygon(((5, 11), (9, 5), (22, 5), (26, 11),
-                      (26, 14), (5, 14)), fill=INK)
+                      (26, 14), (5, 14)), fill=WOOD, outline=INK)
         draw.polygon(((7, 10), (10, 6), (21, 6), (24, 10)), fill=WOOD_LIGHT)
-        draw.line(((9, 8), (22, 8)), fill="#a7724b")
+        draw.line(((10, 7), (20, 7)), fill="#c7925c")
+        draw.line(((9, 8), (22, 8)), fill="#9f6947")
+        draw.line(((12, 9), (16, 9)), fill="#d4a065")
+        draw.line(((18, 10), (22, 10)), fill="#9f6947")
+        draw.point((15, 6), fill="#9f6947")
+        draw.point((19, 9), fill=WOOD_DARK)
         draw.line(((7, 11), (24, 11)), fill="#d4a065")
         draw.rectangle((6, 12, 25, 13), fill=WOOD)
+        draw.line(((12, 12), (16, 12)), fill=WOOD_LIGHT)
+        draw.line(((18, 13), (21, 13)), fill=WOOD_DARK)
         for x in (8, 23):
             draw.point((x, 13), fill=IRON_LIGHT)
+        for x in (7, 24):
+            draw.point((x, 18), fill=WOOD_DARK)
+            draw.point((x, 20), fill=WOOD_LIGHT)
     else:
         if level == 3:
-            facing_block(draw, 5, 8, 26, 14, ledge, wall)
-            draw.line(((8, 10), (12, 10)), fill=wall)
-            draw.line(((20, 10), (23, 10)), fill=wall)
-            # A compact pithead frame carries a visible axle above the stone portal.
-            for x in (10, 20):
-                draw.rectangle((x, 4, x + 2, 10), fill=INK)
-                draw.line(((x + 1, 5), (x + 1, 9)), fill=IRON_LIGHT)
-            facing_block(draw, 9, 2, 23, 6, IRON_LIGHT, IRON, depth=2)
-            draw.ellipse((16, 4, 21, 9), fill=INK)
-            draw.ellipse((17, 5, 20, 8), fill=BRASS)
-            draw.point((18, 6), fill=light)
+            # A low stepped hood sits on the masonry. The drum is mounted under the eave.
+            draw.polygon(((5, 10), (8, 6), (11, 6), (13, 3), (19, 3),
+                          (22, 6), (24, 6), (27, 10), (27, 14), (5, 14)),
+                         fill=wall, outline=INK)
+            draw.polygon(((7, 9), (9, 7), (13, 7), (14, 5), (19, 5),
+                          (21, 7), (23, 7), (25, 9)), fill=wall)
+            draw.line(((14, 5), (19, 5)), fill=ledge)
+            draw.line(((9, 8), (13, 8)), fill=ledge)
+            draw.line(((21, 8), (23, 8)), fill=ledge)
+            draw.line(((6, 10), (26, 10)), fill=IRON_LIGHT)
+            draw.rectangle((6, 11, 26, 13), fill=wall)
+            draw.line(((8, 12), (22, 12)), fill=IRON)
+            draw.ellipse((18, 10, 23, 15), fill=INK)
+            draw.ellipse((19, 11, 22, 14), fill=BRASS)
+            draw.point((20, 12), fill=light)
         else:
-            draw.polygon(((3, 10), (8, 3), (12, 1), (21, 1),
-                          (25, 3), (28, 10), (28, 14), (3, 14)), fill=INK)
-            draw.polygon(((5, 10), (10, 3), (12, 2), (21, 2),
-                          (24, 4), (26, 10)), fill=SLATE)
-            draw.polygon(((11, 4), (13, 2), (20, 2), (23, 4)), fill=SLATE_LIGHT)
-            draw.line(((9, 6), (23, 6)), fill=SLATE_LIGHT)
-            draw.line(((7, 9), (24, 9)), fill=SLATE_LIGHT)
-            draw.line(((15, 5), (15, 8)), fill=IRON)
-            draw.line(((19, 7), (20, 9)), fill=IRON)
-            draw.line(((4, 11), (27, 11)), fill=SLATE_LIGHT)
-            draw.rectangle((4, 12, 27, 13), fill=wall)
+            # A low, broad sheet-metal canopy recedes from a straight front eave.
+            draw.polygon(((3, 9), (8, 4), (23, 4), (28, 9),
+                          (28, 13), (3, 13)), fill=SLATE, outline=INK)
+            draw.polygon(((6, 8), (9, 5), (22, 5), (25, 8)), fill="#59727d")
+            draw.line(((9, 5), (22, 5)), fill=SLATE_LIGHT)
+            draw.line(((11, 6), (10, 8)), fill=SLATE)
+            draw.line(((16, 6), (16, 8)), fill=SLATE)
+            draw.line(((21, 6), (22, 8)), fill=SLATE)
+            draw.line(((4, 9), (27, 9)), fill=SLATE_LIGHT)
+            draw.rectangle((4, 10, 27, 12), fill=wall)
             for x in (7, 23):
-                draw.rectangle((x, 12, x + 1, 13), fill=light)
-            draw.line(((13, 12), (18, 12)), fill=BRASS)
+                draw.rectangle((x, 11, x + 1, 12), fill=light)
+            draw.line(((13, 11), (18, 11)), fill=BRASS)
 
+    mineral_outcrops(draw, site, level)
     ore_stock(draw, site, level)
     mine_supply(draw, level, light)
+    soften_mineshaft_seams(image)
     return image
 
 

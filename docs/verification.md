@@ -71,3 +71,11 @@ The Human tiers progress from a timber portal with a crate and barrel to a mason
 The private 0.8.070 runs loaded the final 0.1.4 DLL and captured levels 1 through 4 at the Stone Mineshaft, Gold Mineshaft and Ooze Pool. At level 4 the probe restored the native sprite and reapplied the paid appearance on each site. The Undead run verified that the wheel retained its own native renderer at every tier.
 
 The import ZIP contains the same DLL bytes as those runs. The final packaging pass restored the existing package icon.
+
+## 0.1.5 Human Roof and Outcrops
+
+Level 2 uses several wood tones to show grain and plank seams. Level 3 has a stepped roof over the stone portal, with the brass hoist beneath its eave. Level 4 has a low metal canopy with a straight rear edge, visible top panels and recessed lights. Small deposits sit beside the pillars at all three paid tiers. The Gold Mineshaft has a bright ore fleck on the left and a muted vein on the right.
+
+The sprite check verified transparent gaps between both deposits and the shaft, and between the deposits and the lower props. It also checked the low level 4 canopy and visible ore on the Gold frames. Hard ink stays on the silhouette, with a softer seam color for fully enclosed pixels. Binary comparison found identical method IL and Ooze textures, with six revised Human atlases.
+
+The private Human run on 0.8.070 loaded the verified 0.1.5 package DLL and captured all four levels at both shafts. It observed the native level 1 sprites and all six revised paid designs.
