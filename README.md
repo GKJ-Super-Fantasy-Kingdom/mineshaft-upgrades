@@ -10,6 +10,7 @@ Import the ZIP as a local mod with your Thunderstore-compatible mod manager and 
 
 - Buy three sequential upgrades for Human Stone and Gold Mineshafts and the Undead Ooze Pool. Each site starts at level 1.
 - Level 1 uses the original game art. Human Mineshafts progress from a textured timber yard to a stepped-roof hoist house and a roofed pithead with ore sorting bins. Small stone or gold-bearing outcrops frame each paid tier. The Ooze Pool progresses from a lined basin with basic collection gear to a pumped basin and a filtration works around the native wheel.
+- Working Human Mineshafts animate at each paid tier. Level 2 has a swinging lantern, level 3 raises and lowers an ore bucket, and level 4 has a moving guide inside the portal.
 - Paid levels are stored in the native kingdom checkpoint and load when you Continue. An older save starts at level 1.
 
 | Level | Cost in Boards or Block | Human Mineshaft | Undead Ooze Pool before connection | Connected Undead Sewage |
@@ -38,6 +39,8 @@ This local package targets 0.8.070.
 ![Stone Mineshaft, Gold Mineshaft, and Ooze Pool designs at levels 1 through 4](docs/screenshots/mineshaft-upgrades-final-sprite-sheet.png)
 
 [Level 3 sites in-game](docs/screenshots/current/level-3-sites.png) · [Level 4 Stone Mineshaft](docs/screenshots/current/human-stone-mineshaft-level-4.png) · [Level 4 Gold Mineshaft](docs/screenshots/current/human-gold-mineshaft-level-4.png) · [Level 4 Ooze Pool](docs/screenshots/current/undead-ooze-pool-level-4.png)
+
+The 0.1.9 upgrade panels show the 50% time reduction at level 4. [Stone extraction](docs/screenshots/current/human-stone-upgrade-panel.png) · [Gold extraction](docs/screenshots/current/human-gold-upgrade-panel.png) · [Connected Sewage production](docs/screenshots/current/undead-connected-ooze-upgrade-panel.png)
 
 ## Development
 
