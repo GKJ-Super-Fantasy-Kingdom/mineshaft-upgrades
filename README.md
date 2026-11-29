@@ -43,4 +43,4 @@ Follow the [build and contribution guide](CONTRIBUTING.md) to work with the inst
 
 ## License and Credits
 
-The paid-tier sprites, logo frame and quarry backdrop were drawn for Mineshaft Upgrades. The logo uses the native Gold Mineshaft sprite and upgrade arrow from Super Fantasy Kingdom.
+The paid-tier sprites and logo frame were drawn for Mineshaft Upgrades. The logo pairs the native Gold Mineshaft sprite and upgrade arrow from Super Fantasy Kingdom with an original ImageGen quarry backdrop.
