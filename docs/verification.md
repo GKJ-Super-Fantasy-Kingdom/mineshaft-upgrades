@@ -45,3 +45,11 @@ Level 1 uses the native renderer and animation. Level 2 uses wider braces with d
 The two builds have identical method signatures and IL. The same nine embedded atlas names cover the paid tiers. Each contains revised sprite frames, with the game drawing the original building beneath the attachments.
 
 Private 0.8.070 runs captured levels 1 through 4 at the Human Stone Mineshaft, Human Gold Mineshaft and Undead Ooze Pool. The recorded native sprite stayed present on all three sites. The first attachment appeared after the first purchase. The runs loaded the verified local 0.1.1 package DLL.
+
+## 0.1.2 Angled Sprite Update
+
+Light upper faces recede toward the back of each site, with darker front faces below them. Level 2 has low braces with capped feet. Level 3 has an open hoist frame at the Human shafts and a side pump with an oval top at the Ooze Pool. Level 4 adds a roof plane and eave to the Human shafts and a wide raised lip to the Ooze Pool. Twin work lights frame each level 4 site.
+
+Binary comparison verified identical method signatures and IL between 0.1.1 and 0.1.2. All nine paid-tier atlas names remain the same and their sprite bytes were revised. The preview composes those atlases over the installed game sprites and uses the native sprite alone for level 1.
+
+Private 0.8.070 runs loaded the exact 0.1.2 DLL and captured all four levels at both Human Mineshafts and the Undead Ooze Pool. The native sprites were present at each level. All three sites acquired their first attachment with the level 2 upgrade.

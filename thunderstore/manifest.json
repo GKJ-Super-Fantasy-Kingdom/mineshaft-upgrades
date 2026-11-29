@@ -1,6 +1,6 @@
 {
   "name": "MineshaftUpgrades",
-  "version_number": "0.1.1",
+  "version_number": "0.1.2",
   "website_url": "",
   "description": "Upgrade Human Mineshafts and Undead Ooze Pools through three paid tiers with better production and original pixel sprites.",
   "dependencies": [
