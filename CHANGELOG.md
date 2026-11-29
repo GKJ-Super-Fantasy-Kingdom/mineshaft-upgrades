@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9
+
+- Reduce Human Mineshaft extraction time and connected Undead Sewage production time by 10%, 25%, and 50% at levels 2, 3, and 4.
+
 ## 0.1.8
 
 - Match the native Ooze Pool's dark outlines and vivid green liquid at levels 2–4. Deepen material shadows and brighten the metal and stone highlights.

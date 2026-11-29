@@ -12,8 +12,8 @@ Improve Human Mineshafts and Undead Ooze Pools through three paid tiers.
 | --- | ---: | --- | --- | --- |
 | 1 | — | Standard extraction time | Standard morning yield and storage | Standard production time |
 | 2 | 8 | 10% less extraction time | Up to 1 extra Ooze each morning and 1 extra storage | 10% less production time |
-| 3 | 16 | 20% less extraction time | Up to 2 extra Ooze each morning and 2 extra storage | 20% less production time |
-| 4 | 32 | 30% less extraction time | Up to 3 extra Ooze each morning and 3 extra storage | 30% less production time |
+| 3 | 16 | 25% less extraction time | Up to 2 extra Ooze each morning and 2 extra storage | 25% less production time |
+| 4 | 32 | 50% less extraction time | Up to 3 extra Ooze each morning and 3 extra storage | 50% less production time |
 
 ## How to Use
 

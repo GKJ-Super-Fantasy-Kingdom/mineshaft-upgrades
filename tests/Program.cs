@@ -9,6 +9,16 @@ static void Check(bool value, string scenario)
         throw new InvalidOperationException(scenario);
 }
 
+var timedBenefits = new[] { (0, 1f), (10, 0.9f), (25, 0.75f), (50, 0.5f) };
+for (int level = 1; level <= Tier.MaxLevel; level++)
+{
+    var (percent, factor) = timedBenefits[level - 1];
+    Check(Tier.TimeReduction(level) == percent &&
+        Math.Abs(Tier.DurationFactor(level) - factor) < 0.0001f, $"Level {level} timed benefit");
+    Check(Tier.Bonus(level) == level - 1, $"Level {level} Ooze yield and storage bonus");
+}
+Console.WriteLine("PASS: timed benefits at all four levels and the unconnected Ooze bonuses.");
+
 foreach (string currency in new[] { "Boards", "Block" })
 {
     var tier = new Tier();
@@ -43,7 +53,6 @@ foreach (string currency in new[] { "Boards", "Block" })
     Check(wallet == 0 && payments == 3 && tier.Level == 4, "Paid 8 + 16 + 32 exactly once");
     Check(!tier.TryBuy(4, int.MaxValue, Debit), "Cap cannot be bypassed with funds");
     Check(other.Level == 1 && other.Save() == null, "Independent site");
-    Check(Math.Abs(Tier.DurationFactor(tier.Level) - 0.7f) < 0.0001, "Maximum time benefit");
     Check(tier.ClaimMorningBonus(9, 2) == 2, "Morning award respects free space");
     Check(tier.ClaimMorningBonus(9, 6) == 0, "Repeated morning awards nothing");
 

@@ -8,13 +8,14 @@ namespace MineshaftUpgrades
         internal const int MaxLevel = 4;
         private const int QueueMarker = 0x4D535501;
         private static readonly int[] Prices = { 8, 16, 32, 0 };
+        private static readonly int[] TimeReductions = { 0, 10, 25, 50 };
 
         internal int Level { get; private set; } = 1;
         private int lastBonusMorning = -1;
 
         internal static int Price(int level) => Prices[level - 1];
         internal static int Bonus(int level) => level - 1;
-        internal static int TimeReduction(int level) => Bonus(level) * 10;
+        internal static int TimeReduction(int level) => TimeReductions[level - 1];
         internal static float DurationFactor(int level) => (100 - TimeReduction(level)) / 100f;
 
         internal bool CanBuy(int quotedLevel, int spendable) =>
