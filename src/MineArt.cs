@@ -99,18 +99,16 @@ namespace MineshaftUpgrades
     public sealed class MineAppearance : MonoBehaviour
     {
         private SpriteRenderer source;
-        private SpriteRenderer attachments;
+        private Sprite nativeFrame;
+        private Sprite displayedFrame;
         private Sprite[] frames;
 
         internal void SetTier(SpriteRenderer target, Sprite[] sprites)
         {
-            if (attachments == null)
+            if (source != target)
             {
+                Restore();
                 source = target;
-                var layer = new GameObject("Mineshaft tier attachments") { layer = target.gameObject.layer };
-                layer.transform.SetParent(target.transform, worldPositionStays: false);
-                attachments = layer.AddComponent<SpriteRenderer>();
-                attachments.sharedMaterial = target.sharedMaterial;
             }
 
             frames = sprites;
@@ -120,34 +118,33 @@ namespace MineshaftUpgrades
 
         private void LateUpdate()
         {
-            if (source == null || attachments == null || frames == null)
+            if (source == null || frames == null)
                 return;
 
-            // A separate transparent layer keeps the native artist's sprites, animation,
-            // tint and highlight in control of the original renderer.
-            attachments.enabled = source.enabled && !source.forceRenderingOff;
-            attachments.color = source.color;
-            attachments.flipX = source.flipX;
-            attachments.flipY = source.flipY;
-            attachments.sortingLayerID = source.sortingLayerID;
-            attachments.sortingOrder = source.sortingOrder + 1;
-            var sprite = frames[((int)(Time.time * 3) & 1) != 0 ? 1 : 0];
-            if (attachments.sprite != sprite)
-                attachments.sprite = sprite;
+            // Track any frame the native animator wrote this update so reset can restore it.
+            // Keep the native renderer's position, tint, shading and sorting.
+            if (source.sprite != displayedFrame || displayedFrame == null)
+                nativeFrame = source.sprite;
+
+            displayedFrame = frames[((int)(Time.time * 3) & 1) != 0 ? 1 : 0];
+            if (source.sprite != displayedFrame)
+                source.sprite = displayedFrame;
         }
 
         internal void Restore()
         {
-            if (attachments != null)
-                attachments.enabled = false;
+            if (source != null && displayedFrame != null && source.sprite == displayedFrame)
+                source.sprite = nativeFrame;
+
+            nativeFrame = null;
+            displayedFrame = null;
             frames = null;
             enabled = false;
         }
 
         private void OnDestroy()
         {
-            if (attachments != null)
-                Object.Destroy(attachments.gameObject);
+            Restore();
             MineArt.Forget(this);
         }
     }

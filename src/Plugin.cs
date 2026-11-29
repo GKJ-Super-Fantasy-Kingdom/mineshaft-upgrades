@@ -8,7 +8,7 @@ using SuperFantasyKingdom.Buildings;
 
 namespace MineshaftUpgrades
 {
-    [BepInPlugin(Id, "Mineshaft Upgrades", "0.1.3")]
+    [BepInPlugin(Id, "Mineshaft Upgrades", "0.1.4")]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal const string Id = "gkj.sfk.mineshaftupgrades";

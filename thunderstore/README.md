@@ -5,7 +5,7 @@ Improve Human Mineshafts and Undead Ooze Pools through three paid tiers.
 ## Features
 
 - Buy three sequential upgrades for Human Stone and Gold Mineshafts and the Undead Ooze Pool. Each site starts at level 1.
-- Level 1 uses the original game art. Human Mineshafts gain a braced header, a compact hoist, then a sloped canopy with two built-in lights. The Ooze Pool gains low supports, a side pump, then a broad lit rim.
+- Level 1 uses the original game art. Human Mineshafts progress from a timber yard to a masonry hoist house and a roofed pithead with ore sorting bins. The Ooze Pool progresses from a lined basin with basic collection gear to a pumped basin and a filtration works around the native wheel.
 - Paid levels are stored in the native kingdom checkpoint and load when you Continue. An older save starts at level 1.
 
 | Level | Cost in Boards or Block | Human Mineshaft | Undead Ooze Pool before connection | Connected Undead Sewage |

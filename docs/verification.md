@@ -61,3 +61,13 @@ The six Human attachment atlases place the art at the header or above it. The tw
 The three paid silhouettes are a braced horizontal header, a compact hoist above the header, and a broad sloped canopy with lights set into the eave. Binary comparison verified identical method IL and Ooze atlas bytes between 0.1.2 and 0.1.3.
 
 The private Human run on 0.8.070 loaded the exact local 0.1.3 package DLL and captured levels 1 through 4 at both shafts. It observed the native renderer at every level and the first attachment at level 2.
+
+## 0.1.4 Worksite Designs
+
+Level 1 draws the native sprite. Each paid tier draws its own full 32-pixel worksite on the same renderer. The renderer keeps its world placement, material, tint and sorting. The appearance controller tracks native sprite changes and can restore the most recent native frame when the paid appearance is cleared. The Ooze Pool wheel uses its separate native renderer.
+
+The Human tiers progress from a timber portal with a crate and barrel to a masonry hoist house with an ore cart, then a roofed pithead with an iron-lined portal, broad piers, sorting bins and a tool cabinet. Wide upper surfaces and a shallow loading apron establish the angled view. A transparent gap separates the side stations from the door structure. The world tracks remain a separate native upgrade feature. The Undead tiers progress from a lined basin with a tray and pail to a pumped basin with a valve and canister, then a broad filtration platform with paired housings and a drain grate.
+
+The private 0.8.070 runs loaded the final 0.1.4 DLL and captured levels 1 through 4 at the Stone Mineshaft, Gold Mineshaft and Ooze Pool. At level 4 the probe restored the native sprite and reapplied the paid appearance on each site. The Undead run verified that the wheel retained its own native renderer at every tier.
+
+The import ZIP contains the same DLL bytes as those runs. The final packaging pass restored the existing package icon.

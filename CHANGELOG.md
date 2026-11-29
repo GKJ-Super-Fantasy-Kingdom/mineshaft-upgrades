@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Redesign paid-tier worksites and foreground equipment for both Human Mineshafts and the Undead Ooze Pool. Level 1 keeps its native art.
+
 ## 0.1.3
 
 - Move the Human Mineshaft upgrades above the entrance and simplify them to a braced header, compact hoist, and broad canopy. The original foreground rocks, gold, and doorway remain visible.
