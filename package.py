@@ -1,0 +1,47 @@
+"""Package the existing Release build for Thunderstore."""
+import argparse
+import json
+import struct
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
+from zipfile import ZIP_DEFLATED, ZipFile
+
+root = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output-dir", type=Path, default=root / "dist")
+args = parser.parse_args()
+listing = root / "thunderstore"
+project = ElementTree.parse(root / "MineshaftUpgrades.csproj")
+manifest = json.loads((listing / "manifest.json").read_text(encoding="utf-8"))
+name, version = manifest["name"], manifest["version_number"]
+if name != "MineshaftUpgrades" or version != project.findtext(".//Version"):
+    raise SystemExit("Manifest and project name or version differ.")
+
+framework = project.findtext(".//TargetFramework")
+members = {
+    "manifest.json": listing / "manifest.json",
+    "README.md": root / "thunderstore/README.md",
+    "CHANGELOG.md": root / "CHANGELOG.md",
+    "icon.png": listing / "icon.png",
+    f"plugins/{name}.dll": root / "bin" / "Release" / framework / f"{name}.dll",
+}
+icon = members["icon.png"].read_bytes()
+if icon[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", icon[16:24]) != (256, 256):
+    raise SystemExit("Expected a 256 by 256 PNG icon.")
+
+destination = args.output_dir.resolve() / f"{name}-{version}.zip"
+destination.parent.mkdir(parents=True, exist_ok=True)
+with TemporaryDirectory(dir=destination.parent) as scratch:
+    staged = Path(scratch) / destination.name
+    with ZipFile(staged, "w", compression=ZIP_DEFLATED) as archive:
+        for entry, path in members.items():
+            archive.write(path, entry)
+    with ZipFile(staged) as archive:
+        if archive.testzip() or sorted(archive.namelist()) != sorted(members):
+            raise SystemExit("Invalid ZIP structure or checksum.")
+        for entry, path in members.items():
+            if archive.read(entry) != path.read_bytes():
+                raise SystemExit(f"Verification failed for {entry}")
+    staged.replace(destination)
+print(destination)

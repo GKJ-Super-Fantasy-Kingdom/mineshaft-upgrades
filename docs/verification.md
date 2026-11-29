@@ -1,0 +1,39 @@
+# Native verification
+
+Build 0.8.070 assembly SHA-256 `B17E8A5530632393B24F582350366ED55475F34FFB197B0B394EA179480354C5`. The plugin checks the assembly MVID at startup.
+
+## Bindings
+
+- Human `StoneVeinBuilder` and `GoldVeinBuilder` build `HumanStoneVein` and `HumanGoldVein`. The native `JobVein` and building progress timer both use the vein's work-time multiplier. The mod scales that multiplier. Workers, rails and cargo use the original game paths.
+- The Undead layout registers `SludgePitVeinBuilder`, which builds `UndeadSewageVein`, displayed as Ooze pool. It generates Ooze in its morning callback until a native connection is built. The mod adds a capacity-bounded bonus to the unconnected callback, with one bonus per pool per day. Connected pools contribute their highest paid tier to the actual Sewage target's duration.
+- Both kingdoms use `ResourceType.Board = 3`. The Human scene binds the Boards asset, and the Undead scene binds the StoneBlock asset, localized as Block in English. Their native payment source is the castle. Each of the three native castle improvements doubles the stock limit. Boards start at 4 and reach 32. Block starts at 5 and reaches 40. The purchase preflights available, unreserved packets before taking the entire price.
+- The constructed sites have the native `UIBuildingOverlayVein` click and controller route. The mod adds one element to a copy of its variable overlay list. Resource Camp Upgrades uses `BuildingResourceWorld` for its camps, so its site detection, shipment, and queue marker are separate.
+- `GameDataManager.SaveBuildings` collects tiers through the otherwise empty native building queue. The kingdom and tavern writers include it in the checksum and backup. On title Continue the game reconstructs the site, its native track state and its stored resources, then calls `BuildingResource.SetQueue` to restore the paid tier. A missing or unknown tag starts at level 1.
+
+## Checks
+
+~~~powershell
+dotnet build MineshaftUpgrades.csproj -c Release
+dotnet run --project tests/TierChecks.csproj -c Release
+pwsh -NoProfile -File tests/Test-NativeBindings.ps1
+python tests/check_native_assets.py
+python package.py
+~~~
+
+The native asset check uses UnityPy and reads the installed scene, prefab, and English localization data. The tier fixture runs without game dependencies. Pillow regenerates the original sprite atlases with `python art/draw_sprites.py`.
+
+## Private Human QA
+
+The purchase test used a byte-verified copy of progressed Human profile slot 2, saved on day 34. The base game moved its calendar to day 4 on load. Both native Mineshafts and the existing rail routes were present. The test used a virtual mouse for the 8-Board purchase and a virtual controller for 16 and 32. It checked insufficient funds, the cap, the other Mineshaft's independent level, the native extraction multiplier, and the original renderer with each tier's attachments.
+
+The purchase run wrote the tier into the native checkpoint. A fresh private player then loaded the exact purchased checkpoint through title Continue and the tavern. It verified the same loaded run, the saved material balance, level 4, the native sprite beneath the final attachments, and the revised production label in the building panel. Comparing the purchase and final build IL found changes only in the benefit wording. The embedded sprite bytes matched.
+
+## Private Undead QA
+
+The final package was tested on a copied day 20 Undead run. The probe built the Ooze Pool through the native repair callback, dismissed its tutorial and advanced the castle's native storage milestones on the disposable copy. The virtual controller opened the pool and bought each upgrade for 8, 16 and 32 Block. The run verified insufficient funds, the cap, and the unchanged native sprite beneath each tier's attachments.
+
+The pool's native morning method produced one base unit and three extra Ooze at level 4. A second invocation for that day added only the base unit. A native kingdom Save wrote the paid tier. A fresh title Continue on the same checkpoint restored level 4, the stored material balance, capacity and attachments.
+
+## Coverage
+
+The linked Sewage duration hook and target binding were checked against the installed assembly. The two private purchase runs exercised the Human rail setup and the unconnected Undead pool. Controller assertions used in-process virtual devices. The final archive was checked against the exact Release DLL and the native Save and Continue receipts.

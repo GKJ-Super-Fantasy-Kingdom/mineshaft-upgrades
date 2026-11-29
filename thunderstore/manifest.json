@@ -1,0 +1,10 @@
+{
+  "name": "MineshaftUpgrades",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Upgrade Human Mineshafts and Undead Ooze Pools through three paid tiers with better production and original pixel sprites.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "BepInEx-HideManagerGameObject_Config-5.4.2304"
+  ]
+}

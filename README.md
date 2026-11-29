@@ -1,0 +1,46 @@
+# Mineshaft Upgrades
+
+Improve Human Mineshafts and Undead Ooze Pools through three paid tiers.
+
+## Installation
+
+Import the ZIP as a local mod with your Thunderstore-compatible mod manager and enable it in your Super Fantasy Kingdom profile. This package targets game build 0.8.070 and requires BepInEx 5.
+
+## Features
+
+- Buy three sequential upgrades for Human Stone and Gold Mineshafts and the Undead Ooze Pool. Each site starts at level 1.
+- Each paid tier adds visible attachments to the original building. Look for metal straps or brackets, a pulley or pipe, and a cap or rim with work lights.
+- Paid levels are stored in the native kingdom checkpoint and load when you Continue. An older save starts at level 1.
+
+| Level | Cost in Boards or Block | Human Mineshaft | Undead Ooze Pool before connection | Connected Undead Sewage |
+| --- | ---: | --- | --- | --- |
+| 1 | — | Standard extraction time | Standard morning yield and storage | Standard production time |
+| 2 | 8 | 10% less extraction time | Up to 1 extra Ooze each morning and 1 extra storage | 10% less production time |
+| 3 | 16 | 20% less extraction time | Up to 2 extra Ooze each morning and 2 extra storage | 20% less production time |
+| 4 | 32 | 30% less extraction time | Up to 3 extra Ooze each morning and 3 extra storage | 30% less production time |
+
+## How to Use
+
+1. Build the native Mineshaft or Ooze Pool at its usual site.
+2. Click the building or select it with the controller. The building panel shows the current level, the next benefit and the price. Humans spend Boards. Undead spend the resource labeled Block.
+3. Confirm one upgrade at a time. The panel disables the purchase while the castle lacks enough spendable material and shows Max level at level 4.
+
+## Compatibility
+
+Each Human work cycle uses the native cargo and transport route. The track action keeps its existing price and function. An unconnected Ooze Pool's bonus is limited by free storage. When pools share a connected Sewage, its speed bonus uses the highest connected pool level.
+
+Resource Camp Upgrades manages separate world camps. Mineshaft Upgrades applies to the constructed veins and the Sewage production duration associated with a connected Ooze Pool.
+
+This local package targets 0.8.070.
+
+## Development
+
+See [Verification](docs/verification.md) for the native hooks and tests. The original sprite atlases and their drawing script are in [art](art). The mod embeds the sprite atlases into its DLL.
+
+## Contributing
+
+Follow the [build and contribution guide](CONTRIBUTING.md) to work with the installed game and BepInEx profile.
+
+## License and Credits
+
+The sprite atlases and package icon were drawn for Mineshaft Upgrades.
