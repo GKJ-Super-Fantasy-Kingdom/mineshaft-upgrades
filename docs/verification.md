@@ -1,6 +1,6 @@
 # Native verification
 
-Build 0.8.070 assembly SHA-256 `B17E8A5530632393B24F582350366ED55475F34FFB197B0B394EA179480354C5`. The plugin checks the assembly MVID at startup.
+The 0.8.070 playtests used game assembly SHA-256 `B17E8A5530632393B24F582350366ED55475F34FFB197B0B394EA179480354C5`. The plugin logs a BepInEx warning on newer game versions and attempts its native bindings.
 
 ## Bindings
 

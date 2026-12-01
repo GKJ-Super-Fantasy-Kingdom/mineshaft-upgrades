@@ -24,6 +24,8 @@ Improve Human Mineshafts and Undead Ooze Pools through three paid tiers.
 
 ## Screenshots
 
+![Human Mineshaft upgrade panel at 1.5× showing the eight-Board price](https://raw.githubusercontent.com/GKJ-Super-Fantasy-Kingdom/mineshaft-upgrades/2bc9285790d6b31bec6b97bc7b1f2e638c08990f/docs/screenshots/mineshaft-upgrade-panel-1p5x.png)
+
 **Site designs, levels 1–4**
 
 ![The Stone Mineshaft, Gold Mineshaft, and Ooze Pool at levels 1 through 4](https://raw.githubusercontent.com/GKJ-Super-Fantasy-Kingdom/mineshaft-upgrades/v0.1.9/docs/screenshots/mineshaft-upgrades-final-sprite-sheet.png)
@@ -42,7 +44,7 @@ Each Human work cycle uses the native cargo and transport route. The track actio
 
 [Resource Camp Upgrades](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/ResourceCampUpgrades/) manages separate world camps. Mineshaft Upgrades applies to constructed veins and connected Sewage production.
 
-This package targets Super Fantasy Kingdom **0.8.070** on Steam.
+This package targets Super Fantasy Kingdom **0.8.070 and 0.8.071** on Steam.
 
 ## Installation
 

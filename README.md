@@ -4,7 +4,7 @@ Improve Human Mineshafts and Undead Ooze Pools through three paid tiers.
 
 ## Installation
 
-Import the ZIP as a local mod with your Thunderstore-compatible mod manager and enable it in your Super Fantasy Kingdom profile. This package targets game build 0.8.070 and requires BepInEx 5.
+Import the ZIP as a local mod with your Thunderstore-compatible mod manager and enable it in your Super Fantasy Kingdom profile. This package targets game builds 0.8.070 and 0.8.071 and requires BepInEx 5.
 
 ## Features
 
@@ -28,11 +28,13 @@ Import the ZIP as a local mod with your Thunderstore-compatible mod manager and 
 
 ## Compatibility
 
+This release was checked in the combined Human and Undead lineup on Super Fantasy Kingdom **0.8.071** (Steam build 27039786).
+
 Each Human work cycle uses the native cargo and transport route. The track action keeps its existing price and function. An unconnected Ooze Pool's bonus is limited by free storage. When pools share a connected Sewage, its speed bonus uses the highest connected pool level.
 
 Resource Camp Upgrades manages separate world camps. Mineshaft Upgrades applies to the constructed veins and the Sewage production duration associated with a connected Ooze Pool.
 
-This local package targets 0.8.070.
+This local package targets 0.8.070 and 0.8.071.
 
 ## Screenshots
 
@@ -41,6 +43,10 @@ This local package targets 0.8.070.
 [Level 3 sites in-game](docs/screenshots/current/level-3-sites.png) · [Level 4 Stone Mineshaft](docs/screenshots/current/human-stone-mineshaft-level-4.png) · [Level 4 Gold Mineshaft](docs/screenshots/current/human-gold-mineshaft-level-4.png) · [Level 4 Ooze Pool](docs/screenshots/current/undead-ooze-pool-level-4.png)
 
 The 0.1.9 upgrade panels show the 50% time reduction at level 4. [Stone extraction](docs/screenshots/current/human-stone-upgrade-panel.png) · [Gold extraction](docs/screenshots/current/human-gold-upgrade-panel.png) · [Connected Sewage production](docs/screenshots/current/undead-connected-ooze-upgrade-panel.png)
+
+![Human Mineshaft upgrade panel at 1.5× showing the first upgrade and its eight-Board cost.](docs/screenshots/mineshaft-upgrade-panel-1p5x.png)
+
+Human at 1.5× on game build 0.8.071. The first tier costs eight Boards, and the panel shows when the upgrade is unaffordable.
 
 ## Development
 

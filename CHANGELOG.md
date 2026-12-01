@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- Restore the upgrade controls on Super Fantasy Kingdom 0.8.071.
+
 ## 0.1.9
 
 - Reduce Human Mineshaft extraction time and connected Undead Sewage production time by 10%, 25%, and 50% at levels 2, 3, and 4.

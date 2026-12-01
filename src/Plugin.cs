@@ -8,21 +8,23 @@ using SuperFantasyKingdom.Buildings;
 
 namespace MineshaftUpgrades
 {
-    [BepInPlugin(Id, "Mineshaft Upgrades", "0.1.9")]
+    [BepInPlugin(Id, "Mineshaft Upgrades", "0.1.10")]
     public sealed class Plugin : BaseUnityPlugin
     {
         internal const string Id = "gkj.sfk.mineshaftupgrades";
-        private static readonly Guid SupportedBuild = new Guid("da6b1cd7-6dac-4d65-8647-db23f22f811b");
         private Harmony harmony;
 
         internal static Plugin Instance { get; private set; }
 
         private void Awake()
         {
-            if (typeof(BuildingVein).Module.ModuleVersionId != SupportedBuild)
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
             {
-                Logger.LogWarning("Mineshaft Upgrades requires the verified Super Fantasy Kingdom 0.8.070 assembly.");
-                return;
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/mineshaft-upgrades/issues");
             }
 
             try
@@ -31,6 +33,7 @@ namespace MineshaftUpgrades
                 harmony = new Harmony(Id);
                 harmony.PatchAll(typeof(Plugin).Assembly);
                 Instance = this;
+                Logger.LogInfo("Mineshaft Upgrades ready.");
             }
             catch (Exception error)
             {

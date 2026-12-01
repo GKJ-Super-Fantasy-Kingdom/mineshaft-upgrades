@@ -34,7 +34,11 @@ try {
     $g = 'SuperFantasyKingdom'
     $b = "$g.Buildings"
     $q = 'System.Collections.Generic.List`1<System.Int32>'
-    if ($module.Mvid -ne [guid]'da6b1cd7-6dac-4d65-8647-db23f22f811b') { throw 'Unsupported game MVID.' }
+    $supportedBuilds = @(
+        [guid]'da6b1cd7-6dac-4d65-8647-db23f22f811b'
+        [guid]'6b060820-5c8c-4893-ac35-475e7ac6a355'
+    )
+    if ($module.Mvid -notin $supportedBuilds) { throw "Unsupported game MVID: $($module.Mvid)" }
     $board = $module.GetType("$g.ResourceType").Fields | Where-Object Name -ceq 'Board'
     if ($board.Constant -ne 3) { throw 'Unexpected native Board ID.' }
     $raceData = Require-Method "$g.RaceManager" 'GetResourceData' "$g.ResourceData" @("$g.ResourceType")

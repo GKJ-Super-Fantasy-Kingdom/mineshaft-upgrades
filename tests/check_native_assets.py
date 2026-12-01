@@ -1,4 +1,4 @@
-"""Verify the 0.8.070 scene references, prefab identities, and native English resource labels."""
+"""Verify 0.8.070 and 0.8.071 scene references, prefab identities, and English resource labels."""
 import os
 import struct
 from pathlib import Path
